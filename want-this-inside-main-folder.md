@@ -1,1 +1,0 @@
-our sponsor company is OWL Integrations. 
