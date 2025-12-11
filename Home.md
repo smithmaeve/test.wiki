@@ -16,8 +16,22 @@ Formula SAE is a university-level engineering competition in which students desi
 
 During competition runs, UConn's Formula SAE team must currently wait until after the car is plugged in before retrieving any of the sensor data collected. Only then can their analysis begin. The team is limited in their ability to make quick, data-drive decisions during the actual competition. Integration DuckLinks into the vehicle provides a solution. DuckLinks enable low-power data transmission using LoRa [1]. The team gains the opportunity to make decisions based on the live transmission of data. They can make real time adjustments and alter their driving strategies immediately. 
 
+## Project Architecture
+<img width="481" height="501" alt="arch drawio" src="https://github.com/user-attachments/assets/dabf42d8-17fd-40fe-a091-7d4e894510b3" />
+
+This diagram represents the overall architecture of the project. The system currently transmits data collected by the car sensors over the Controller Area Network (CAN). The DuckLinks will receive these CAN data packets, extract the relevant information, and forward it over LoRa to the gateway station. From here, the data is transmitted to the cloud platform, the Duck Management System, which makes the information available via a WebSocket for a real-time display of information on the dashboard. 
+
+The project team consists of four computer science students and three computer engineering students. The computer engineering team will focus on the first portion of the architecture, with the primary goal of integrating the DuckLinks with the existing car mechanisms. The computer science team is responsible for two main deliverables: a machine learning component and a live dashboard. In their project description, the sponsor emphasized an interest in incorporating machine learning and edge computation into the project. To fulfill this requirement, a battery anomaly detection machine learning model will run either directly on the DuckLink or on a Google Coral Board also located on the car. 
+
+## What Problem Does Machine Learning Solve?
+
+Lithium-ion batteries are widely utilized in Electric Vehicles due to their power advantages, but they can be prone to performance degradation or other accidents like combustion. EV battery packs consist of numerous battery cells, hence the development of effective early anomaly detection is crucial for the safe operation of these vehicles. 
+
+Much research has been conducted on fault diagnosis of battery systems. The methods presented can be divided into four categories: threshold-based, model-based, knowledge-based, and data-driven methods [3]. 
 
 ## References
 1. Owl Integrations. “About.” https://www.owlintegrations.com/about
 2. SAE International. "About Formula SAE Series." https://www.sae.org/events/student/about/formula
+3. C. Sun, Z. He, H. Lin, L. Cai, H. Cai & M. Gao, “Anomaly detection of power battery pack using gated recurrent units based variational autoencoder,” *Applied Soft Computing*, vol. 132, p. 109903, 2023. doi:10.1016/j.asoc.2022.109903. [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S1568494622009528)
+
 
